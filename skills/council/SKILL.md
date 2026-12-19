@@ -9,11 +9,8 @@ Before auditing, address outstanding PR comments, fix known issues, and run
 checks (skip fixes to code being replaced).
 
 Run three read-only delegates in parallel at high reasoning effort: Claude Opus
-5.5 and Claude Sonnet 5.5 (Claude provider), and Gemini Neon (`gemini-4-neon`,
-Antigravity provider), or whichever models the user names. The user only has
-Claude and Antigravity subscriptions: do not use Codex/GPT or other providers.
-If Antigravity is unavailable, say so instead of calling a Claude-only round a
-council.
+5.5, Claude Sonnet 5.5, and Gemini Neon (via Antigravity), or whichever models
+the user names.
 
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value or redundant tests and not deduct points for missing
