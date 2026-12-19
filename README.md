@@ -46,8 +46,8 @@ tstack update   # merge t3dotgg/tstack into this fork, push, and relink
 tstack link     # link skills after adding or removing one
 ```
 
-Differs from upstream: PRs and commits never credit a model or harness, and
-`council` and `sol-loop` use only Claude and Gemini (through Antigravity).
+Differs from upstream: `council` and `sol-loop` use only Claude and Gemini
+(through Antigravity).
 
 ## Requirements
 
