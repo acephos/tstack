@@ -13,9 +13,13 @@ immediately.
 
 ## Reviewer
 
-Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or a native Sol subagent outside T3), unless the user names another
-model. One reviewer at a time; it must not start subagents.
+Use a strong model from the other family, at high reasoning effort, unless the
+user names one: if you are Claude, the strongest general Gemini model on the
+Antigravity provider; if you are Gemini, Claude Opus on the Claude provider. In
+T3 Code, use `delegate_task` with `role: "review"`. The user has no GPT
+subscription, so do not use Codex/GPT despite this skill's name. If the other
+provider is unavailable, say so and ask before using a same-family reviewer.
+One reviewer at a time; it must not start subagents.
 
 ## Budget
 
@@ -85,7 +89,7 @@ each old ID as `resolved` or `still open: <reason>`.
   the user decide. Hitting the round limit is not approval.
 
 Do not push during the loop. Push after approval only if asked. When pushing to
-a PR, add above the model blurb:
+a PR, add at the end of the description:
 
 `Reviewed with sol-loop: <N> rounds with <model display name>. Verdict: approved.`
 

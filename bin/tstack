@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Manage this tstack fork: status | update | link
+set -euo pipefail
+repo=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+targets=("$HOME/.claude/skills" "$HOME/.gemini/config/skills") # Claude Code, Antigravity
+upstream_url=https://github.com/t3dotgg/tstack
+cd "$repo"
+
+fetch() {
+  git remote get-url upstream >/dev/null 2>&1 || git remote add upstream "$upstream_url"
+  git fetch -q origin
+  git fetch -q upstream
+}
+
+link() {
+  local dir skill dest failed=0
+  for dir in "${targets[@]}"; do
+    mkdir -p "$dir"
+    # Drop links to skills that no longer exist in this checkout.
+    for dest in "$dir"/*; do
+      if [[ -L $dest && ! -e $dest && $(readlink "$dest") == "$repo/skills/"* ]]; then rm "$dest"; fi
+    done
+    for skill in "$repo"/skills/*/; do
+      skill=${skill%/}
+      dest="$dir/${skill##*/}"
+      if [[ -e $dest || -L $dest ]] && [[ $(readlink -f "$dest") != "$skill" ]]; then
+        echo "Skipped $dest: something else is already there" >&2
+        failed=1
+      else
+        ln -sfn "$skill" "$dest"
+      fi
+    done
+  done
+  return "$failed"
+}
+
+status() {
+  fetch
+  local dirty ahead behind new dir skill bad=0
+  dirty=$(git status --porcelain | wc -l)
+  ahead=$(git rev-list --count origin/main..HEAD)
+  behind=$(git rev-list --count HEAD..origin/main)
+  new=$(git rev-list --count HEAD..upstream/main)
+  for dir in "${targets[@]}"; do
+    for skill in "$repo"/skills/*/; do
+      skill=${skill%/}
+      [[ $(readlink -f "$dir/${skill##*/}") == "$skill" ]] || { echo "Not linked: $dir/${skill##*/}"; bad=$((bad + 1)); }
+    done
+  done
+  echo "Checkout:          $repo ($(git branch --show-current) $(git rev-parse --short HEAD))"
+  echo "Uncommitted files: $dirty"
+  echo "Not pushed:        $ahead commit(s)"
+  echo "Not pulled:        $behind commit(s)"
+  echo "New from upstream: $new commit(s)"
+  echo "Missing links:     $bad"
+  if (( dirty + ahead + behind + new + bad == 0 )); then echo "Everything is up to date."; fi
+}
+
+update() {
+  if [[ $(git branch --show-current) != main || -n $(git status --porcelain) ]]; then
+    echo "Switch to main and commit your changes first." >&2
+    exit 1
+  fi
+  fetch
+  git merge --no-edit origin/main
+  git merge --no-edit upstream/main || {
+    echo "Upstream conflicts with your edits. Fix the files and commit, or run: git merge --abort" >&2
+    exit 1
+  }
+  git push origin main
+  link
+  status
+}
+
+case "${1:-status}" in
+  status | update | link) "${1:-status}" ;;
+  *) echo "Usage: tstack [status|update|link]" >&2; exit 2 ;;
+esac

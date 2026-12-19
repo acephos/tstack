@@ -11,8 +11,8 @@ not.
 |---|---|---|
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
-| `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
-| `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
+| `council` | "council" | Gets review from Claude Opus, Claude Fable, and Gemini, and loops until they agree. |
+| `sol-loop` | "sol loop" | Reviews a change with Gemini (or Claude, from Gemini) in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
@@ -34,6 +34,20 @@ git clone https://github.com/t3dotgg/tstack
 cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R tstack/skills/* ~/.codex/skills/    # Codex
 ```
+
+### This fork
+
+Clone it anywhere, then run `bin/tstack link`. It symlinks every skill into
+Claude Code and Antigravity, so the checkout is the only copy and edits apply at once.
+
+```bash
+tstack status   # local edits, unpushed commits, upstream updates, broken links
+tstack update   # merge t3dotgg/tstack into this fork, push, and relink
+tstack link     # link skills after adding or removing one
+```
+
+Differs from upstream: PRs and commits never credit a model or harness, and
+`council` and `sol-loop` use only Claude and Gemini (through Antigravity).
 
 ## Requirements
 
