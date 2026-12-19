@@ -14,8 +14,8 @@ immediately.
 ## Reviewer
 
 Use a strong model from the other family, at high reasoning effort, unless the
-user names one: if you are Claude, the strongest general Gemini model on the
-Antigravity provider; if you are Gemini, Claude Opus on the Claude provider. In
+user names one: if you are Claude, Gemini Neon (`gemini-4-neon`) on the
+Antigravity provider; if you are Gemini, Claude Opus 5.5 on the Claude provider. In
 T3 Code, use `delegate_task` with `role: "review"`. The user has no GPT
 subscription, so do not use Codex/GPT despite this skill's name. If the other
 provider is unavailable, say so and ask before using a same-family reviewer.

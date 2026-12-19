@@ -9,8 +9,8 @@ Before auditing, address outstanding PR comments, fix known issues, and run
 checks (skip fixes to code being replaced).
 
 Run three read-only delegates in parallel at high reasoning effort: Claude Opus
-and Claude Fable (Claude provider), and the strongest general Gemini model
-(Antigravity provider), or whichever models the user names. The user only has
+5.5 and Claude Sonnet 5.5 (Claude provider), and Gemini Neon (`gemini-4-neon`,
+Antigravity provider), or whichever models the user names. The user only has
 Claude and Antigravity subscriptions: do not use Codex/GPT or other providers.
 If Antigravity is unavailable, say so instead of calling a Claude-only round a
 council.
@@ -42,8 +42,8 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| Claude Fable | 8/10 | 10/10 |
-| Gemini | 7/10 | 9/10 |
+| Claude Sonnet | 8/10 | 10/10 |
+| Gemini Neon | 7/10 | 9/10 |
 ```
 
 Write `no score` if a delegate omits one; never invent a score.
